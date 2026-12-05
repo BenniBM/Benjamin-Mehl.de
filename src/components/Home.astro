@@ -1,0 +1,47 @@
+---
+import Base from '~/layouts/Base.astro';
+import Hero from '~/components/Hero.astro';
+import Stats from '~/components/Stats.astro';
+import Projects from '~/components/Projects.astro';
+import Experience from '~/components/Experience.astro';
+import Principles from '~/components/Principles.astro';
+import About from '~/components/About.astro';
+import { EMAIL, GITHUB, LINKEDIN, routes, ui, type Lang } from '~/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'de' ? 'en' : 'de';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Benjamin Mehl',
+  url: new URL(routes[lang].home, Astro.site).href,
+  email: `mailto:${EMAIL}`,
+  image: new URL('/og/de.png', Astro.site).href,
+  jobTitle:
+    lang === 'de' ? 'Master-Student Computer Science and Media' : "Master's student, Computer Science and Media",
+  address: { '@type': 'PostalAddress', addressLocality: 'Stuttgart', addressCountry: 'DE' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Hochschule der Medien Stuttgart' },
+  sameAs: [LINKEDIN, GITHUB],
+};
+---
+
+<Base
+  lang={lang}
+  title={t.meta.title}
+  description={t.meta.description}
+  path={routes[lang].home}
+  altPath={routes[other].home}
+  jsonLd={jsonLd}
+>
+  <Hero lang={lang} />
+  <Stats lang={lang} />
+  <Projects lang={lang} />
+  <Experience lang={lang} />
+  <Principles lang={lang} />
+  <About lang={lang} />
+</Base>

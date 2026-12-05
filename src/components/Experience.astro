@@ -1,0 +1,94 @@
+---
+import { routes, ui, type Lang } from '~/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].experience;
+---
+
+<section class="section" id={routes[lang].ids.experience} aria-labelledby="exp-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="exp-title">{t.title}</h2>
+      <a class="aside" href={routes[lang].cv} download>{t.note}</a>
+    </div>
+    <ol class="timeline" role="list">
+      {
+        t.items.map((i) => (
+          <li class="item reveal">
+            <p class="when">{i.when}</p>
+            <div>
+              <h3>{i.org}</h3>
+              <p class="role">{i.role}</p>
+              <p class="muted measure">{i.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h3 class="edu-title reveal">{t.eduTitle}</h3>
+    <ul class="timeline" role="list">
+      {
+        t.education.map((i) => (
+          <li class="item reveal">
+            <p class="when">{i.when}</p>
+            <div>
+              <p class="org">{i.org}</p>
+              <p class="role">{i.role}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    padding: 0;
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 8px 32px;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .item:first-child {
+    padding-top: 0;
+  }
+  .when {
+    font-size: 0.875rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    padding-top: 6px;
+  }
+  h3 {
+    font-size: clamp(1.375rem, 1.25rem + 0.4vw, 1.625rem);
+  }
+  .org {
+    font-weight: 500;
+  }
+  .role {
+    margin: 4px 0 8px;
+  }
+  .edu-title {
+    margin: clamp(48px, 6vw, 72px) 0 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .edu-title + .timeline .item:first-child {
+    padding-top: 0;
+  }
+  @media (max-width: 720px) {
+    .item {
+      grid-template-columns: 1fr;
+    }
+    .when {
+      padding-top: 0;
+    }
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import { ui, type Lang } from '~/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].principles;
+---
+
+<section class="section" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="work-title">{t.title}</h2>
+    </div>
+    <div class="cols">
+      {
+        t.items.map((p, i) => (
+          <article class="col reveal">
+            <p class="label">{String(i + 1).padStart(2, '0')}</p>
+            <h3>{p.title}</h3>
+            <p class="muted">{p.text}</p>
+            <ul class="tags" role="list">
+              {p.labels.map((l) => (
+                <li>{l}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 56px);
+  }
+  h3 {
+    margin: 12px 0 12px;
+  }
+  .tags {
+    margin-top: 20px;
+  }
+  @media (max-width: 900px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+    .col {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+</style>
