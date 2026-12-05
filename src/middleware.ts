@@ -4,6 +4,13 @@ import { defineMiddleware } from 'astro:middleware';
 // in <mark class="todo">, highlighted yellow (see global.css). Only runs in dev:
 // prerendered pages skip it, and the build counts the TODOs instead (src/lib/todo-report.mjs).
 const TODO = /\[TODO[^\]]*\]/g;
+const RAW = /(<(script|style|template)\b[\s\S]*?<\/\2>|<!--[\s\S]*?-->)/i;
+
+const markText = (html: string) =>
+  // Only text between tags; tags and their attribute values stay untouched.
+  html.replace(/(<[^>]*>)|([^<]+)/g, (_m, tag: string | undefined, text: string | undefined) =>
+    tag ? tag : text!.replace(TODO, (t) => `<mark class="todo">${t}</mark>`)
+  );
 
 export const onRequest = defineMiddleware(async (_ctx, next) => {
   const res = await next();
@@ -14,16 +21,11 @@ export const onRequest = defineMiddleware(async (_ctx, next) => {
   if (start === -1 || !html.includes('[TODO', start)) {
     return new Response(html, res);
   }
-  const head = html.slice(0, start);
-  // Only touch text between tags, never attribute values or script/style content.
-  let inRaw = false;
-  const body = html.slice(start).replace(/(<[^>]*>)|([^<]+)/g, (m, tag, text) => {
-    if (tag) {
-      if (/^<(script|style)\b/i.test(tag)) inRaw = true;
-      else if (/^<\/(script|style)/i.test(tag)) inRaw = false;
-      return tag;
-    }
-    return inRaw ? text : text.replace(TODO, (t: string) => `<mark class="todo">${t}</mark>`);
-  });
-  return new Response(head + body, res);
+  // Split off script/style blocks and comments first: they may contain "<" and must not change.
+  const parts = html.slice(start).split(RAW);
+  let body = '';
+  for (let i = 0; i < parts.length; i += 3) {
+    body += markText(parts[i]) + (parts[i + 1] ?? '');
+  }
+  return new Response(html.slice(0, start) + body, res);
 });
