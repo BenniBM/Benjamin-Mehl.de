@@ -5,7 +5,7 @@ import todoReport from './src/lib/todo-report.mjs';
 export default defineConfig({
   site: 'https://www.benjamin-mehl.de',
   trailingSlash: 'never',
-  build: { format: 'file' },
+  build: { format: 'file', inlineStylesheets: 'always' },
   i18n: {
     locales: ['de', 'en'],
     defaultLocale: 'de',
