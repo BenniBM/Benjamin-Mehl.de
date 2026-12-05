@@ -1,0 +1,96 @@
+---
+import ProjectCard from '~/components/ProjectCard.astro';
+import { routes, ui, type Lang } from '~/i18n/ui';
+import { getProjects } from '~/lib/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang].projects;
+const { featured, other } = await getProjects(lang);
+---
+
+<section class="section" id={routes[lang].ids.projects} aria-labelledby="projects-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="projects-title">{t.title}</h2>
+      <span class="aside">{t.count(featured.length)}</span>
+    </div>
+    <div class="grid">
+      {featured.map((p, i) => <ProjectCard project={p} index={i} />)}
+    </div>
+
+    {
+      other.length > 0 && (
+        <div class="other reveal">
+          <h3>{t.more}</h3>
+          <ul role="list">
+            {other.map((p) => (
+              <li>
+                <span class="title">
+                  {p.data.links[0]?.href ? (
+                    <a href={p.data.links[0].href} rel="noopener">
+                      {p.data.title} <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    p.data.title
+                  )}
+                </span>
+                <span class="muted text">{p.data.subtitle}</span>
+                <span class="muted year">{p.data.year}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(48px, 6vw, 80px) clamp(24px, 4vw, 48px);
+  }
+  @media (max-width: 820px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .other {
+    margin-top: clamp(72px, 9vw, 120px);
+  }
+  .other h3 {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .other li {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) auto;
+    gap: 8px 32px;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .title {
+    font-weight: 500;
+  }
+  .title a {
+    text-decoration: none;
+  }
+  .year {
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  @media (max-width: 720px) {
+    .other li {
+      grid-template-columns: 1fr auto;
+    }
+    .text {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>

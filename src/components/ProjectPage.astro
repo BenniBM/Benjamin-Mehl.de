@@ -1,0 +1,252 @@
+---
+import { render } from 'astro:content';
+import Base from '~/layouts/Base.astro';
+import Shot from '~/components/Shot.astro';
+import { routes, ui, type Lang } from '~/i18n/ui';
+import type { Project } from '~/lib/projects';
+
+interface Props {
+  project: Project;
+  next: Project;
+}
+const { project, next } = Astro.props;
+const { data, lang, slug } = project;
+const t = ui[lang].project;
+const r = routes[lang];
+const other: Lang = lang === 'de' ? 'en' : 'de';
+const { Content } = await render(project);
+const facts = [
+  { k: t.year, v: data.year },
+  data.role && { k: t.role, v: data.role },
+  data.team && { k: t.team, v: data.team },
+].filter(Boolean) as { k: string; v: string }[];
+---
+
+<Base
+  lang={lang}
+  title={`${data.title} – Benjamin Mehl`}
+  description={data.subtitle}
+  path={r.project(slug)}
+  altPath={routes[other].project(slug)}
+  og={`/og/${lang}/${slug}.png`}
+>
+  <article>
+    <header class="wrap head">
+      <a class="back label" href={`${r.home === '/' ? '/' : r.home}#${r.ids.projects}`}>
+        <span aria-hidden="true">←</span>
+        {t.back}
+      </a>
+      <h1>{data.title}</h1>
+      <p class="lead">{data.subtitle}</p>
+
+      <dl class="facts">
+        {
+          facts.map((f) => (
+            <div>
+              <dt>{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
+          ))
+        }
+        {
+          data.stack.length > 0 && (
+            <div class="wide">
+              <dt>{t.stack}</dt>
+              <dd>
+                <ul class="tags" role="list">
+                  {data.stack.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )
+        }
+        {
+          data.links.length > 0 && (
+            <div>
+              <dt>{t.links}</dt>
+              <dd>
+                <ul role="list" class="linklist">
+                  {data.links.map((l) =>
+                    l.href ? (
+                      <li>
+                        <a href={l.href} rel="noopener">
+                          {l.label} <span aria-hidden="true">↗</span>
+                        </a>
+                      </li>
+                    ) : (
+                      <li>{l.label}</li>
+                    )
+                  )}
+                </ul>
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+    </header>
+
+    {
+      (data.cover || data.mediaTodo) && (
+        <div class="wrap media">
+          {data.cover ? (
+            <Shot
+              src={data.cover}
+              alt={data.coverAlt ?? ''}
+              frame={data.coverFrame}
+              sizes="(min-width: 1180px) 1120px, 94vw"
+              eager
+            />
+          ) : (
+            <div class="plate placeholder">
+              <p>{data.mediaTodo}</p>
+            </div>
+          )}
+          {data.cover && data.mediaTodo && <p class="label media-note">{data.mediaTodo}</p>}
+        </div>
+      )
+    }
+
+    <div class="wrap body">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    <nav class="wrap next" aria-label={t.next}>
+      <a href={r.project(next.slug)}>
+        <span class="label">{t.next}</span>
+        <span class="serif title">{next.data.title} <span class="arr" aria-hidden="true">→</span></span>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .head {
+    padding-block: clamp(40px, 2rem + 4vw, 96px) clamp(40px, 5vw, 64px);
+  }
+  .back {
+    display: inline-flex;
+    gap: 8px;
+    text-decoration: none;
+  }
+  h1 {
+    font-size: clamp(2.75rem, 1.6rem + 4.4vw, 4.5rem);
+    line-height: 1.02;
+    margin: 28px 0 20px;
+    max-width: 20ch;
+  }
+  .lead {
+    font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+    line-height: 1.45;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px 32px;
+    margin-top: clamp(40px, 5vw, 56px);
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .facts .wide {
+    grid-column: 1 / -1;
+    order: 2;
+  }
+  dt {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+  .linklist a {
+    text-decoration: none;
+  }
+  .media-note {
+    margin-top: 12px;
+  }
+  .placeholder {
+    aspect-ratio: 16 / 7;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    border: 1px dashed var(--line);
+  }
+  .placeholder p {
+    max-width: 52ch;
+    color: var(--muted);
+  }
+  .body {
+    padding-block: clamp(56px, 7vw, 104px);
+  }
+  .prose {
+    max-width: 68ch;
+    margin-inline: auto;
+  }
+  .prose :global(h2) {
+    font-size: clamp(1.75rem, 1.5rem + 0.9vw, 2.25rem);
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    margin: 56px 0 20px;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(p + p) {
+    margin-top: 1em;
+  }
+  .prose :global(ul) {
+    padding: 0;
+    list-style: none;
+  }
+  .prose :global(li) {
+    position: relative;
+    padding-left: 24px;
+  }
+  .prose :global(li + li) {
+    margin-top: 16px;
+  }
+  .prose :global(li)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 10px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .prose :global(strong) {
+    font-weight: 600;
+  }
+  .prose :global(code) {
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--plate);
+  }
+  .next {
+    padding-bottom: clamp(72px, 9vw, 128px);
+  }
+  .next a {
+    display: block;
+    text-decoration: none;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .next .title {
+    display: block;
+    margin-top: 8px;
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+    line-height: 1.1;
+  }
+  .next .arr {
+    display: inline-block;
+    transition: transform 0.3s;
+  }
+  .next a:hover .arr {
+    transform: translateX(8px);
+  }
+</style>

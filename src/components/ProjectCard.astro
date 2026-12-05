@@ -1,0 +1,130 @@
+---
+import Shot from '~/components/Shot.astro';
+import { routes, ui } from '~/i18n/ui';
+import type { Project } from '~/lib/projects';
+
+interface Props {
+  project: Project;
+  index: number;
+}
+const { project, index } = Astro.props;
+const { data } = project;
+const t = ui[project.lang].projects;
+const href = routes[project.lang].project(project.slug);
+const tags = data.stack.filter((s) => !s.startsWith('[TODO')).slice(0, 4);
+---
+
+<article class="card reveal">
+  {
+    data.cover ? (
+      <Shot src={data.cover} alt={data.coverAlt ?? ''} frame={data.coverFrame} sizes="(min-width: 900px) 540px, 92vw" />
+    ) : (
+      <div class="type plate" aria-hidden="true">
+        <span class="num">{String(index + 1).padStart(2, '0')}</span>
+        <p class="serif">{data.subtitle}</p>
+      </div>
+    )
+  }
+  <div class="body">
+    <p class="label">{data.year}</p>
+    <h3>
+      <a href={href} class="stretched">{data.title}</a>
+    </h3>
+    {data.cover && <p class="muted sub">{data.subtitle}</p>}
+    {
+      tags.length > 0 && (
+        <ul class="tags" role="list">
+          {tags.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+      )
+    }
+    <span class="more" aria-hidden="true">{t.cta} <span class="arr">→</span></span>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .stretched {
+    text-decoration: none;
+  }
+  .stretched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  .stretched:focus-visible {
+    outline: none;
+  }
+  .stretched:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 6px;
+  }
+  .card :global(.plate) {
+    transition: box-shadow 0.4s;
+  }
+  .card:hover :global(.plate) {
+    box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.35);
+  }
+  .card:hover :global(.img img) {
+    transform: scale(1.02);
+  }
+  .type {
+    aspect-ratio: 16 / 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(24px, 4vw, 44px);
+  }
+  .type .num {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .type p {
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+    line-height: 1.15;
+    max-width: 18ch;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform-origin: left bottom;
+  }
+  .card:hover .type p {
+    transform: scale(1.02);
+  }
+  .body {
+    padding-top: 24px;
+  }
+  h3 {
+    font-size: clamp(1.625rem, 1.4rem + 0.8vw, 2rem);
+    margin: 6px 0 10px;
+  }
+  .card:hover h3 a {
+    color: var(--accent);
+  }
+  .sub {
+    max-width: 46ch;
+  }
+  .tags {
+    margin-top: 16px;
+  }
+  .more {
+    display: inline-flex;
+    gap: 10px;
+    margin-top: 20px;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    color: var(--accent);
+  }
+  .arr {
+    transition: transform 0.3s;
+  }
+  .card:hover .arr {
+    transform: translateX(6px);
+  }
+</style>
