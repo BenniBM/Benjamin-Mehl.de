@@ -18,11 +18,12 @@ let count = 0;
 for await (const file of walk(join(root, 'src'))) {
   const rel = relative(root, file);
   if (skip.includes(rel)) continue;
-  (await readFile(file, 'utf8')).split('\n').forEach((line, i) => {
-    for (const m of line.matchAll(/\[TODO[^\]]*\]/g)) {
-      count++;
-      console.log(`${rel}:${i + 1}  ${m[0]}`);
-    }
-  });
+  const text = await readFile(file, 'utf8');
+  // Placeholders may wrap across lines; "[TODO]" or "[TODO: ...]" only (skips regexes in code).
+  for (const m of text.matchAll(/\[TODO(?::[^\]]*)?\]/g)) {
+    count++;
+    const line = text.slice(0, m.index).split('\n').length;
+    console.log(`${rel}:${line}  ${m[0].replace(/\s+/g, ' ')}`);
+  }
 }
 console.log(`\n${count} offene TODOs`);
