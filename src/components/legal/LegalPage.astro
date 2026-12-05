@@ -1,0 +1,49 @@
+---
+import Base from '~/layouts/Base.astro';
+import type { Lang } from '~/i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  altPath: string;
+  note?: string;
+}
+const { lang, title, description, path, altPath, note } = Astro.props;
+---
+
+<Base lang={lang} title={`${title} – Benjamin Mehl`} description={description} path={path} altPath={altPath}>
+  <div class="wrap legal">
+    <h1>{title}</h1>
+    {note && <p class="label note">{note}</p>}
+    <div class="content">
+      <slot />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .legal {
+    padding-block: clamp(48px, 2rem + 5vw, 112px) clamp(72px, 9vw, 128px);
+  }
+  h1 {
+    font-size: clamp(2.75rem, 1.8rem + 3.6vw, 4rem);
+  }
+  .note {
+    margin-top: 16px;
+  }
+  .content {
+    max-width: 65ch;
+    margin-top: clamp(32px, 5vw, 56px);
+  }
+  .content :global(h2) {
+    font-size: 1.75rem;
+    margin: 40px 0 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .content :global(p + p) {
+    margin-top: 1em;
+  }
+</style>

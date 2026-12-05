@@ -1,0 +1,19 @@
+# Alte URLs der AstroWind-Seite → neue Struktur
+/terms            /impressum              301
+/privacy          /datenschutz            301
+/reitbuch         /projekte/reitbuch      301
+/wishduell        /#projekte              301
+/splash-bingo     /#projekte              301
+/myta-media       /#projekte              301
+/about            /#ueber-mich            301
+/contact          /#kontakt               301
+/blog             /#projekte              301
+/blog/*           /#projekte              301
+/category/*       /#projekte              301
+/tag/*            /#projekte              301
+/rss.xml          /                       301
+/services         /                       301
+/pricing          /                       301
+/homes/*          /                       301
+/landing/*        /                       301
+/decapcms/*       /                       301

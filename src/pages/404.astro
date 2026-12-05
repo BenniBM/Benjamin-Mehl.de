@@ -1,0 +1,27 @@
+---
+import Base from '~/layouts/Base.astro';
+import { ui } from '~/i18n/ui';
+const de = ui.de.notFound;
+const en = ui.en.notFound;
+---
+
+<Base lang="de" title={`404 – ${de.title}`} description={de.text} path="/404" noindex>
+  <div class="wrap nf">
+    <p class="label">404</p>
+    <h1>{de.title}</h1>
+    <p class="muted">{de.text} <a href="/">{de.home}</a></p>
+    <p class="muted" lang="en">{en.text} <a href="/en">{en.home}</a></p>
+  </div>
+</Base>
+
+<style>
+  .nf {
+    padding-block: clamp(72px, 12vw, 180px);
+  }
+  h1 {
+    margin: 16px 0 24px;
+  }
+  .nf p + p {
+    margin-top: 8px;
+  }
+</style>
