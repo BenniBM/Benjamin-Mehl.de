@@ -1,0 +1,54 @@
+---
+import { GITHUB, LINKEDIN, routes, ui, type Lang } from '~/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = routes[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap row">
+    <p><span class="serif name">Benjamin Mehl</span> <span class="muted">© {year}</span></p>
+    <ul role="list">
+      <li><a href={r.imprint}>{t.footer.imprint}</a></li>
+      <li><a href={r.privacy}>{t.footer.privacy}</a></li>
+      <li><a href={LINKEDIN} rel="me noopener">LinkedIn</a></li>
+      <li><a href={GITHUB} rel="me noopener">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 32px 40px;
+    font-size: 0.9375rem;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .name {
+    font-size: 1.25rem;
+    margin-right: 8px;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+  a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--text);
+  }
+</style>

@@ -1,0 +1,310 @@
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --text: #111111;
+  --muted: #5c5c5c;
+  --line: #e6e4df;
+  --accent: #0b3d6e;
+  --on-accent: #ffffff;
+  --plate: #efede8;
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wrap: 1120px;
+  --gutter: clamp(20px, 4vw, 32px);
+  --section: clamp(72px, 4rem + 6vw, 160px);
+  --radius: 12px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0e0f11;
+    --surface: #16181b;
+    --text: #ededea;
+    --muted: #9a9a96;
+    --line: #26292d;
+    --accent: #7fa8d9;
+    --on-accent: #0e0f11;
+    --plate: #16181b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0e0f11;
+  --surface: #16181b;
+  --text: #ededea;
+  --muted: #9a9a96;
+  --line: #26292d;
+  --accent: #7fa8d9;
+  --on-accent: #0e0f11;
+  --plate: #16181b;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: var(--accent);
+}
+ul[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+h1,
+h2,
+h3,
+.serif {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(3.25rem, 2rem + 5vw, 5rem);
+  line-height: 0.98;
+}
+h2 {
+  font-size: clamp(2.25rem, 1.85rem + 1.4vw, 2.75rem);
+}
+h3 {
+  font-size: clamp(1.375rem, 1.3rem + 0.3vw, 1.5rem);
+}
+
+.wrap {
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section {
+  padding-block: var(--section);
+}
+.section + .section {
+  padding-top: 0;
+}
+.muted {
+  color: var(--muted);
+}
+.measure {
+  max-width: 65ch;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  background: var(--text);
+  color: var(--bg);
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+.skip:focus {
+  top: 16px;
+}
+
+/* ---------- Shared pieces ---------- */
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+.sec-head .aside {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.label {
+  font-size: 0.875rem;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+.dot-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.dot-label::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+.tags li {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--text);
+  color: var(--text);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn.primary {
+  background: var(--text);
+  color: var(--bg);
+}
+.btn.primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Screenshot frames */
+.plate {
+  background: var(--plate);
+  border-radius: var(--radius);
+  overflow: hidden;
+  padding: clamp(16px, 4vw, 44px);
+}
+.frame {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.frame .bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.frame .bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--line);
+}
+.frame.plain {
+  border: 0;
+  background: #fff; /* the existing mockup image has a white background */
+}
+
+/* ---------- [TODO] placeholders ---------- */
+mark.todo {
+  background: none;
+  color: inherit;
+}
+html[data-dev] mark.todo {
+  background: #ffe066;
+  color: #111;
+  padding: 0 0.2em;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ---------- Motion ----------
+   Content is visible by default. JS only hides elements that start below the fold,
+   then reveals them once they scroll in. Without JS nothing is ever hidden. */
+.reveal {
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+.reveal.pending {
+  opacity: 0;
+  transform: translateY(10px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal.pending {
+    opacity: 1;
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
