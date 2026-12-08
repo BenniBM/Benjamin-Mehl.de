@@ -16,24 +16,17 @@ cover: ../../../assets/projects/reitbuch.png
 coverAlt: The Reitbuch.com booking interface on a laptop
 coverFrame: plain
 mediaTodo: '[TODO: screenshots of the new interface]'
-order: 2
+order: 1
 featured: true
+focus: Product + engineering
+summary:
+  problem: '[TODO: why the rebuild was necessary, in 2–3 sentences]'
+  role: 'Since 2023 responsible for development and product, in a team of two with my manager: from concept and prioritisation through to implementation.'
+  result: 'Gradual rollout to the first stables from early 2027. [TODO: further results once available]'
 ---
-
-## Problem
-
-[TODO: why the rebuild was necessary, in 2–3 sentences]
-
-## My role
-
-Since 2023 I have been responsible for development and product, in a team of two with my manager: from concept and prioritisation through to implementation. I joined Reitbuch in 03/2021.
 
 ## Key decisions
 
 - **From plain PHP to CodeIgniter** with a clear MVC architecture.
 - **Progressive web app instead of a native app.** [TODO: confirm reasoning; only mention the Bachelor's thesis if it actually influenced the decision]
 - **AI-assisted development and new user flows** for a better user experience. [TODO: concrete example]
-
-## Outcome
-
-Gradual rollout to the first stables from early 2027. [TODO: further results once available]

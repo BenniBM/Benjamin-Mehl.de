@@ -1,7 +1,10 @@
-// Astro integration: after a production build, warn with the number of open [TODO: ...] placeholders.
+// Astro integration for [TODO: ...] placeholders.
+// Build: hides them in Markdown (remark-hide-todos) and afterwards warns about any still in the HTML
+// (e.g. legal pages, which must be completed rather than hidden).
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import remarkHideTodos from './remark-hide-todos.mjs';
 
 async function* htmlFiles(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -15,6 +18,9 @@ export default function todoReport() {
   return {
     name: 'todo-report',
     hooks: {
+      'astro:config:setup': ({ command, updateConfig }) => {
+        if (command === 'build') updateConfig({ markdown: { remarkPlugins: [remarkHideTodos] } });
+      },
       'astro:build:done': async ({ dir, logger }) => {
         const root = fileURLToPath(dir);
         let total = 0;
@@ -27,11 +33,11 @@ export default function todoReport() {
           total += n;
         }
         if (total) {
-          logger.warn(`${total} offene [TODO]-Platzhalter auf ${perPage.length} Seiten: ${perPage.join(', ')}`);
-          logger.warn('Details mit Datei und Zeile: npm run todos');
+          logger.warn(`${total} sichtbare [TODO]-Platzhalter auf ${perPage.length} Seiten: ${perPage.join(', ')}`);
         } else {
-          logger.info('Keine offenen [TODO]-Platzhalter.');
+          logger.info('Keine sichtbaren [TODO]-Platzhalter.');
         }
+        logger.info('Projekt-Platzhalter sind im Build ausgeblendet. Alle offenen TODOs: npm run todos');
       },
     },
   };

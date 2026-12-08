@@ -14,14 +14,13 @@ const base = r.home === '/' ? '/' : r.home;
 const links = [
   { href: `${base}#${r.ids.projects}`, text: t.nav.projects },
   { href: `${base}#${r.ids.experience}`, text: t.nav.experience },
-  { href: `${base}#${r.ids.about}`, text: t.nav.about },
   { href: `${base}#${r.ids.contact}`, text: t.nav.contact },
 ];
 ---
 
 <header class="site-header" data-header>
   <div class="wrap bar">
-    <a class="wordmark serif" href={r.home}>Benjamin Mehl</a>
+    <a class="wordmark" href={r.home}>Benjamin Mehl</a>
 
     <nav class="primary" aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
       <ul role="list">
@@ -128,7 +127,9 @@ const links = [
     height: 64px;
   }
   .wordmark {
-    font-size: 1.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-decoration: none;
     white-space: nowrap;
     margin-right: auto;

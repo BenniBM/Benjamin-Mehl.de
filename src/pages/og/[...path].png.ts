@@ -14,8 +14,8 @@ export const getStaticPaths = (async () => {
   const paths: { params: { path: string }; props: { lang: Lang; title?: string; subtitle?: string } }[] = [];
   for (const lang of ['de', 'en'] as const) {
     paths.push({ params: { path: lang }, props: { lang } });
-    const { featured } = await getProjects(lang);
-    for (const p of featured) {
+    const { pages } = await getProjects(lang);
+    for (const p of pages) {
       paths.push({
         params: { path: `${lang}/${p.slug}` },
         props: { lang, title: p.data.title, subtitle: p.data.subtitle.replace(/\s*\[TODO[^\]]*\]/g, '') },
@@ -39,10 +39,10 @@ const h = (
 export const GET: APIRoute = async ({ props }) => {
   const { lang, title, subtitle } = props as { lang: Lang; title?: string; subtitle?: string };
   const t = ui[lang];
-  const [serif, inter400, inter500, photo] = await Promise.all([
-    font('@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff'),
+  const [inter400, inter500, inter600, photo] = await Promise.all([
     font('@fontsource/inter/files/inter-latin-400-normal.woff'),
     font('@fontsource/inter/files/inter-latin-500-normal.woff'),
+    font('@fontsource/inter/files/inter-latin-600-normal.woff'),
     readFile(join(process.cwd(), 'src/assets/foto.jpg')),
   ]);
   const photoSrc = `data:image/jpeg;base64,${photo.toString('base64')}`;
@@ -55,13 +55,17 @@ export const GET: APIRoute = async ({ props }) => {
 
   const left = title
     ? h('div', { display: 'flex', flexDirection: 'column', flex: 1, paddingRight: 48 }, [
-        h('div', { fontFamily: 'Serif', fontSize: 72, lineHeight: 1.04, color: C.text }, title),
+        h('div', { fontWeight: 600, fontSize: 64, lineHeight: 1.08, letterSpacing: -2, color: C.text }, title),
         h('div', { fontSize: 28, lineHeight: 1.4, color: C.muted, marginTop: 24 }, subtitle),
       ])
     : h('div', { display: 'flex', flexDirection: 'column', flex: 1, paddingRight: 48 }, [
         label,
-        h('div', { fontFamily: 'Serif', fontSize: 120, lineHeight: 1, color: C.text, marginTop: 28 }, 'Benjamin Mehl'),
-        h('div', { fontSize: 28, lineHeight: 1.4, color: C.text, marginTop: 28 }, `${t.hero.lead} ${t.hero.leadEm}`),
+        h(
+          'div',
+          { fontWeight: 600, fontSize: 96, lineHeight: 1, letterSpacing: -3, color: C.text, marginTop: 28 },
+          'Benjamin Mehl'
+        ),
+        h('div', { fontSize: 28, lineHeight: 1.4, color: C.text, marginTop: 28 }, t.hero.lead),
       ]);
 
   const tree = h(
@@ -79,10 +83,10 @@ export const GET: APIRoute = async ({ props }) => {
     [
       h('div', { display: 'flex', flex: 1, alignItems: 'center' }, [
         left,
-        h('img', { width: 300, height: 321, borderRadius: 16, objectFit: 'cover' }, undefined, {
+        h('img', { width: 300, height: 375, borderRadius: 20, objectFit: 'cover' }, undefined, {
           src: photoSrc,
           width: 300,
-          height: 321,
+          height: 375,
         }),
       ]),
       h(
@@ -96,7 +100,7 @@ export const GET: APIRoute = async ({ props }) => {
           color: C.muted,
         },
         [
-          h('div', { fontFamily: 'Serif', fontSize: 30, color: C.text }, title ? 'Benjamin Mehl' : 'benjamin-mehl.de'),
+          h('div', { fontWeight: 600, fontSize: 26, color: C.text }, title ? 'Benjamin Mehl' : 'benjamin-mehl.de'),
           h('div', { fontWeight: 500 }, title ? 'benjamin-mehl.de' : 'Porsche · BMW · Reitbuch.com'),
         ]
       ),
@@ -107,9 +111,9 @@ export const GET: APIRoute = async ({ props }) => {
     width: 1200,
     height: 630,
     fonts: [
-      { name: 'Serif', data: serif, weight: 400, style: 'normal' },
       { name: 'Inter', data: inter400, weight: 400, style: 'normal' },
       { name: 'Inter', data: inter500, weight: 500, style: 'normal' },
+      { name: 'Inter', data: inter600, weight: 600, style: 'normal' },
     ],
   });
   const png = await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();

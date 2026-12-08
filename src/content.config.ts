@@ -19,8 +19,16 @@ const projects = defineCollection({
       coverAlt: z.string().optional(),
       /** 'browser' draws a simple browser frame around a screenshot; 'plain' shows the image as is */
       coverFrame: z.enum(['browser', 'plain']).default('browser'),
+      /** Illustration on the home page card when there is no cover image */
+      visual: z.enum(['voice', 'board']).optional(),
+      /** One or two characters shown on the small card when there is no cover image */
+      monogram: z.string().max(2).optional(),
       /** Shown in place of a cover image on the project page while media is missing */
       mediaTodo: z.string().optional(),
+      /** Short label for the kind of work, shown on the home page card, e.g. "Produkt + Entwicklung" */
+      focus: z.string().optional(),
+      /** Three-line summary at the top of the project page */
+      summary: z.object({ problem: z.string(), role: z.string(), result: z.string() }).optional(),
       order: z.number(),
       featured: z.boolean().default(false),
     }),

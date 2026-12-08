@@ -5,5 +5,6 @@ year: 2022–2023
 links:
   - label: lvbiet.de
     href: https://lvbiet.de
-order: 12
+monogram: LV
+order: 11
 ---

@@ -3,6 +3,9 @@ import type { Lang } from '~/i18n/ui';
 
 export type Project = CollectionEntry<'projects'> & { slug: string; lang: Lang };
 
+/** A project gets its own page if it is featured or has text of its own. */
+export const hasPage = (p: Project) => p.data.featured || Boolean(p.body?.trim());
+
 export async function getProjects(lang: Lang) {
   const all = await getCollection('projects', (p) => p.id.startsWith(`${lang}/`));
   const withSlug = all
@@ -11,5 +14,7 @@ export async function getProjects(lang: Lang) {
   return {
     featured: withSlug.filter((p) => p.data.featured),
     other: withSlug.filter((p) => !p.data.featured),
+    /** Projects with a page of their own, in display order */
+    pages: withSlug.filter(hasPage),
   };
 }

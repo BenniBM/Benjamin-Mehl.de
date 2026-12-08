@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="wrap row">
-    <p><span class="serif name">Benjamin Mehl</span> <span class="muted">© {year}</span></p>
+    <p><span class="name">Benjamin Mehl</span> <span class="muted">© {year}</span></p>
     <ul role="list">
       <li><a href={r.imprint}>{t.footer.imprint}</a></li>
       <li><a href={r.privacy}>{t.footer.privacy}</a></li>
@@ -36,7 +36,7 @@ const year = new Date().getFullYear();
     align-items: baseline;
   }
   .name {
-    font-size: 1.25rem;
+    font-weight: 600;
     margin-right: 8px;
   }
   ul {

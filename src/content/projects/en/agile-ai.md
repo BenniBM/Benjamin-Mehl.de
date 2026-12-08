@@ -7,8 +7,9 @@ team: Team of four
 stack:
   - Scrum
   - SAFe
-order: 4
-featured: true
+visual: board
+order: 9
+featured: false
 ---
 
 ## About

@@ -3,10 +3,10 @@ import ProjectPage from '~/components/ProjectPage.astro';
 import { getProjects } from '~/lib/projects';
 
 export async function getStaticPaths() {
-  const { featured } = await getProjects('en');
-  return featured.map((project, i) => ({
+  const { pages } = await getProjects('en');
+  return pages.map((project, i) => ({
     params: { slug: project.slug },
-    props: { project, next: featured[(i + 1) % featured.length] },
+    props: { project, next: pages[(i + 1) % pages.length] },
   }));
 }
 const { project, next } = Astro.props;

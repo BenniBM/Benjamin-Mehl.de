@@ -1,7 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import photo from '~/assets/foto.jpg';
-import { routes, ui, type Lang } from '~/i18n/ui';
+import { EMAIL, routes, ui, type Lang } from '~/i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -13,77 +13,70 @@ const r = routes[lang];
 
 <section class="hero">
   <div class="wrap grid">
+    <div class="photo">
+      <Picture
+        src={photo}
+        alt={t.photoAlt}
+        formats={['avif', 'webp']}
+        widths={[320, 640]}
+        sizes="(min-width: 820px) 320px, 200px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
     <div class="copy">
       <p class="label dot-label">{t.label}</p>
       <h1>Benjamin Mehl</h1>
-      <p class="lead">{t.lead} <em>{t.leadEm}</em></p>
+      <p class="lead">{t.lead}</p>
       <p class="sub muted">{t.sub}</p>
       <div class="actions">
-        <a class="btn primary" href={r.cv} download>
+        <a class="btn primary" href={`mailto:${EMAIL}`}>{t.contact}</a>
+        <a class="btn" href={r.cv} download>
           {t.cv}
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"
             ><path d="M12 4v15m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg
           >
         </a>
-        <a class="btn" href={`#${r.ids.contact}`}>{t.contact}</a>
       </div>
-    </div>
-    <div class="photo">
-      <!-- [TODO: Bewerbungsfoto in hoher Auflösung – aktuelle Datei hat nur 348×372 px] -->
-      <Picture
-        src={photo}
-        alt={t.photoAlt}
-        formats={['avif', 'webp']}
-        widths={[348]}
-        sizes="(min-width: 820px) 400px, 280px"
-        loading="eager"
-        fetchpriority="high"
-      />
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-block: clamp(48px, 2rem + 6vw, 120px) clamp(56px, 2rem + 5vw, 96px);
+    padding-block: clamp(40px, 2rem + 5vw, 112px) clamp(48px, 2rem + 4vw, 96px);
   }
   .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: clamp(32px, 6vw, 88px);
-    align-items: end;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 72px);
+    align-items: center;
   }
   h1 {
-    margin: 20px 0 28px;
+    margin: 16px 0 20px;
   }
   .lead {
     font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-    line-height: 1.45;
-    max-width: 32ch;
-  }
-  .lead em {
-    font-family: var(--serif);
-    font-size: 1.12em;
-    line-height: 1;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    max-width: 30ch;
   }
   .sub {
-    margin-top: 20px;
+    margin-top: 16px;
     max-width: 52ch;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 36px;
+    margin-top: 32px;
   }
   .photo {
-    border-radius: var(--radius);
+    border-radius: 20px;
     overflow: hidden;
-    aspect-ratio: 348 / 372;
+    aspect-ratio: 4 / 5;
     background: var(--line);
-    max-width: 400px;
-    justify-self: end;
-    width: 100%;
   }
   .photo :global(img) {
     width: 100%;
@@ -95,9 +88,7 @@ const r = routes[lang];
       grid-template-columns: 1fr;
     }
     .photo {
-      order: -1;
-      max-width: 240px;
-      justify-self: start;
+      width: 200px;
     }
   }
 </style>

@@ -1,11 +1,9 @@
 ---
 import Base from '~/layouts/Base.astro';
 import Hero from '~/components/Hero.astro';
-import Stats from '~/components/Stats.astro';
 import Projects from '~/components/Projects.astro';
 import Experience from '~/components/Experience.astro';
-import Principles from '~/components/Principles.astro';
-import About from '~/components/About.astro';
+import Contact from '~/components/Contact.astro';
 import { EMAIL, GITHUB, LINKEDIN, routes, ui, type Lang } from '~/i18n/ui';
 
 interface Props {
@@ -39,9 +37,7 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <Hero lang={lang} />
-  <Stats lang={lang} />
   <Projects lang={lang} />
   <Experience lang={lang} />
-  <Principles lang={lang} />
-  <About lang={lang} />
+  <Contact lang={lang} />
 </Base>

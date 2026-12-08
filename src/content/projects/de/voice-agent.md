@@ -18,17 +18,15 @@ stack:
 links:
   - label: '[TODO: GitHub-Repo, falls öffentlich]'
 mediaTodo: '[TODO: Demo-Video 60–90 s mit Interview-Ausschnitt und fertigem Bericht (MP4/WebM, mit Poster-Bild, selbst gehostet); Screenshot der Oberfläche]'
-order: 1
+visual: voice
+order: 2
 featured: true
+focus: KI + Entwicklung
+summary:
+  problem: 'Für schnell gebaute Wegwerf-Prototypen müssen Anforderungen von Nutzern erhoben werden – der Agent führt dieses Interview per Stimme. [TODO: Problem in eigenen Worten schärfen]'
+  role: '[TODO: eigene Rolle, Teamgröße]'
+  result: '[TODO: Stand/Ergebnis nach Semesterende]'
 ---
-
-## Problem
-
-Für schnell gebaute Wegwerf-Prototypen müssen Anforderungen von Nutzern erhoben werden. Der Agent führt dieses Interview per Stimme. [TODO: Problem in eigenen Worten schärfen]
-
-## Meine Rolle
-
-[TODO: eigene Rolle, Teamgröße]
 
 ## Wichtige Entscheidungen
 
@@ -38,7 +36,3 @@ Für schnell gebaute Wegwerf-Prototypen müssen Anforderungen von Nutzern erhobe
 - **Automatische Auswertung.** Nach dem Interview schreibt ein Agent aus dem Transkript einen strukturierten Problembericht mit Zitaten – über dieselbe Voice-Live-Ressource im Textmodus.
 - **Datenschutz und Betrieb.** Verarbeitung in der EU (Sweden Central), selbst gehosteter LiveKit-Server, Start mit einem `docker compose up`, HTTPS über Caddy mit Let's Encrypt (nötig, weil Browser das Mikrofon nur über HTTPS freigeben), Deployment auf einer Azure VM.
 - **Sprachanruf statt Avatar.** Ursprünglich als Avatar geplant, jetzt bewusst reiner Sprachanruf. [TODO: Grund]
-
-## Ergebnis
-
-[TODO: Stand/Ergebnis nach Semesterende]

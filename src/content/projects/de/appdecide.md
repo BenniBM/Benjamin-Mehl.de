@@ -15,16 +15,9 @@ cover: ../../../assets/projects/appdecide.png
 coverAlt: 'Startseite von AppDecide: drei Optionen Native, Cross-Platform und Web App sowie der Button „Start Assessment“'
 order: 3
 featured: true
+focus: Forschung + Entwicklung
+summary:
+  problem: 'Teams müssen früh entscheiden, ob sie nativ, hybrid oder als Web-App entwickeln – oft ohne klare Kriterien.'
+  role: 'Bachelorarbeit, allein. Kriterien und Best Practices habe ich aus einer Literaturanalyse und einer Nutzerstudie (n = 40) abgeleitet und daraus ein Tool gebaut, das über gewichtete Fragen eine Empfehlung gibt.'
+  result: 'Als Web-Tool live und öffentlich auf GitHub. [TODO: wichtigste Erkenntnis der Nutzerstudie in einem Satz]'
 ---
-
-## Problem
-
-Teams müssen früh entscheiden, ob sie nativ, hybrid oder als Web-App entwickeln – oft ohne klare Kriterien.
-
-## Meine Rolle
-
-Bachelorarbeit, allein. Kriterien und Best Practices habe ich aus einer Literaturanalyse und einer Nutzerstudie (n = 40) abgeleitet und daraus ein Tool gebaut, das über gewichtete Fragen eine Empfehlung gibt.
-
-## Ergebnis
-
-[TODO: wichtigste Erkenntnis der Nutzerstudie in einem Satz]

@@ -18,17 +18,15 @@ stack:
 links:
   - label: '[TODO: GitHub repo, if public]'
 mediaTodo: '[TODO: demo video, 60–90 s, with an interview excerpt and the finished report (MP4/WebM, poster image, self-hosted); screenshot of the interface]'
-order: 1
+visual: voice
+order: 2
 featured: true
+focus: AI + engineering
+summary:
+  problem: 'Quickly built throwaway prototypes need requirements gathered from users – the agent runs that interview by voice. [TODO: sharpen the problem in your own words]'
+  role: '[TODO: own role, team size]'
+  result: '[TODO: status/outcome after the end of the semester]'
 ---
-
-## Problem
-
-Quickly built throwaway prototypes need requirements gathered from users. The agent runs that interview by voice. [TODO: sharpen the problem in your own words]
-
-## My role
-
-[TODO: own role, team size]
 
 ## Key decisions
 
@@ -38,7 +36,3 @@ Quickly built throwaway prototypes need requirements gathered from users. The ag
 - **Automatic analysis.** After the interview, an agent turns the transcript into a structured problem report with quotes – using the same Voice Live resource in text mode.
 - **Privacy and operations.** Processing in the EU (Sweden Central), a self-hosted LiveKit server, started with a single `docker compose up`, HTTPS via Caddy with Let's Encrypt (needed because browsers only allow microphone access over HTTPS), deployed on an Azure VM.
 - **Voice call instead of an avatar.** Originally planned as an avatar, now deliberately a plain voice call. [TODO: reason]
-
-## Outcome
-
-[TODO: status/outcome after the end of the semester]
