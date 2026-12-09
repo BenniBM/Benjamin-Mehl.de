@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "benjamin-mehl",
+  "compatibility_date": "2026-12-03",
+  // Statische Astro-Seite; _headers und _redirects aus public/ landen in dist/ und gelten hier genauso
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+}

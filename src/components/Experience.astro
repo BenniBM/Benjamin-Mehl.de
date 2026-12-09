@@ -1,73 +1,123 @@
 ---
-import { routes, ui, type Lang } from '~/i18n/ui';
+import { routes, ui, type Lang, type ModuleGroup } from '~/i18n/ui';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = ui[lang].experience;
+const r = routes[lang];
 
-type Item = { when: string; org: string; role: string; detail?: string; note?: string; logo?: string };
-const groups: { id: string; title: string; items: readonly Item[] }[] = [
+type Item = {
+  when: string;
+  org: string;
+  role: string;
+  detail?: string;
+  note?: string;
+  logo?: string;
+  thesis?: { label: string; project: string };
+  modules?: ModuleGroup[];
+};
+const blocks: { id: string; title: string; items: readonly Item[] }[] = [
   { id: 'exp-title', title: t.title, items: t.items },
   { id: 'edu-title', title: t.eduTitle, items: t.education },
 ];
 ---
 
-<section class="section" id={routes[lang].ids.experience} aria-labelledby="exp-title">
+<section class="section" id={r.ids.experience} aria-labelledby="exp-title">
   <div class="wrap">
-    <div class="cols">
-      {
-        groups.map((g) => (
-          <div class="reveal">
-            <h2 id={g.id}>{g.title}</h2>
-            <ul role="list">
-              {g.items.map((i) => (
-                <li>
-                  <span class="icon" aria-hidden="true">
-                    {i.logo ? <img src={i.logo} alt="" width="36" height="36" loading="lazy" /> : i.org.charAt(0)}
-                  </span>
-                  <span class="body">
-                    <span class="top">
-                      <strong>{i.org}</strong>
-                      <span class="when">{i.when}</span>
-                    </span>
-                    <span class="role">{i.role}</span>
-                    {i.detail && <span class="detail">{i.detail}</span>}
-                    {i.note && <span class="note">{i.note}</span>}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
-
-    <p class="tools reveal">
-      <span class="label">{t.toolsTitle}</span>
-      <span>{t.tools}</span>
-    </p>
+    {
+      blocks.map((b) => (
+        <div class="block reveal">
+          <h2 id={b.id}>{b.title}</h2>
+          <ul class="entries" role="list">
+            {b.items.map((i) => (
+              <li class="entry">
+                <span class="icon" aria-hidden="true">
+                  {i.logo ? <img src={i.logo} alt="" width="36" height="36" loading="lazy" /> : i.org.charAt(0)}
+                </span>
+                <div class="body">
+                  <p class="top">
+                    <strong>{i.org}</strong>
+                    <span class="when">{i.when}</span>
+                  </p>
+                  <p class="role">{i.role}</p>
+                  {i.detail && <p class="detail">{i.detail}</p>}
+                  {i.note && <p class="note">{i.note}</p>}
+                  {i.thesis && (
+                    <p class="detail">
+                      <a class="link" href={r.project(i.thesis.project)}>
+                        {i.thesis.label} <span aria-hidden="true">→</span>
+                      </a>
+                    </p>
+                  )}
+                  {i.modules && (
+                    <details class="modules">
+                      <summary>
+                        <span>{t.modules}</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" fill="none" />
+                        </svg>
+                      </summary>
+                      <dl class="groups">
+                        {i.modules.map((g) => (
+                          <div class="group">
+                            <dt>{g.group}</dt>
+                            <dd>
+                              <ul class="mods" role="list">
+                                {g.modules.map((m) => {
+                                  const mod = typeof m === 'string' ? { name: m } : m;
+                                  return (
+                                    <li class:list={[mod.project && 'linked']}>
+                                      {mod.project ? (
+                                        <a href={r.project(mod.project)}>
+                                          {mod.name} <span aria-hidden="true">→</span>
+                                        </a>
+                                      ) : (
+                                        mod.name
+                                      )}
+                                      {mod.ongoing && <span class="ongoing"> · {t.ongoing}</span>}
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </details>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
     <p class="cv">
-      <a href={routes[lang].cv} download>{t.cv} <span aria-hidden="true">↓</span></a>
+      <a class="link" href={r.cv} download>{t.cv} <span aria-hidden="true">↓</span></a>
     </p>
   </div>
 </section>
 
 <style>
-  .cols {
+  /* Heading left, entries right; one block per row so nothing gets squeezed. */
+  .block {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 48px clamp(32px, 6vw, 80px);
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px clamp(32px, 6vw, 80px);
   }
-  h2 {
-    margin-bottom: 20px;
+  .block + .block {
+    margin-top: clamp(48px, 6vw, 72px);
   }
-  li {
+  .entries {
+    border-bottom: 1px solid var(--line);
+  }
+  .entry {
     display: grid;
     grid-template-columns: 44px minmax(0, 1fr);
-    gap: 16px;
-    padding-block: 18px;
+    gap: 18px;
+    padding-block: 20px;
     border-top: 1px solid var(--line);
   }
   .icon {
@@ -85,10 +135,6 @@ const groups: { id: string; title: string; items: readonly Item[] }[] = [
     height: 34px;
     object-fit: contain;
   }
-  .body {
-    display: grid;
-    gap: 2px;
-  }
   .top {
     display: flex;
     flex-wrap: wrap;
@@ -99,44 +145,104 @@ const groups: { id: string; title: string; items: readonly Item[] }[] = [
   strong {
     font-weight: 600;
   }
-  .when {
+  .when,
+  .role,
+  .note,
+  .ongoing {
     color: var(--muted);
-    font-size: 0.875rem;
+  }
+  .when {
+    font-size: 0.9375rem;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .role {
-    color: var(--muted);
-  }
-  .detail {
-    margin-top: 4px;
-    font-size: 0.9375rem;
-    max-width: 60ch;
+  .detail,
+  .note {
+    margin-top: 6px;
+    max-width: 62ch;
   }
   .note {
-    margin-top: 4px;
-    font-size: 0.875rem;
-    color: var(--muted);
     font-style: italic;
   }
-  .tools {
-    display: grid;
-    gap: 6px;
-    margin-top: clamp(32px, 4vw, 48px);
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-  }
-  .cv {
-    margin-top: 20px;
+  .link {
+    color: var(--accent);
     font-weight: 500;
+    text-decoration: none;
   }
-  .cv a {
+
+  /* Modules */
+  .modules {
+    margin-top: 12px;
+  }
+  .modules summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+  .modules summary::-webkit-details-marker {
+    display: none;
+  }
+  .modules summary svg {
+    transition: transform 0.3s;
+  }
+  .modules[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .groups {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--plate);
+  }
+  .group {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 6px 20px;
+    align-items: baseline;
+  }
+  dt {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .mods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mods li {
+    padding: 3px 10px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    font-size: 0.9375rem;
+  }
+  .mods li.linked {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .mods a {
     color: var(--accent);
     text-decoration: none;
   }
+
+  .cv {
+    margin-top: 32px;
+  }
+
   @media (max-width: 820px) {
-    .cols {
+    .block {
       grid-template-columns: 1fr;
+    }
+    .group {
+      grid-template-columns: 1fr;
+    }
+    .groups {
+      padding: 16px;
     }
   }
 </style>

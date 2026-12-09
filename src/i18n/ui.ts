@@ -12,6 +12,70 @@ const LOGOS = {
   hdm: '/logos/hdm.png',
 };
 
+/** A module, optionally linked to a project page (slug) and marked as running this semester. */
+export type Module = string | { name: string; project?: string; ongoing?: boolean };
+export type ModuleGroup = { group: string; modules: Module[] };
+
+// Official module titles as listed in SELMA. Grades are deliberately left out.
+const MASTER_MODULES = (de: boolean): ModuleGroup[] => [
+  {
+    group: de ? 'Produkt- & Projektmanagement' : 'Product & project management',
+    modules: [
+      'IT Project Management for Software and Services',
+      'Management of IT Projects',
+      'Agile Project Management',
+      'Teamwork and Team Leadership in Projects',
+    ],
+  },
+  {
+    group: de ? 'KI & Machine Learning' : 'AI & machine learning',
+    modules: [
+      { name: 'AI-Driven Software Development', project: 'agile-ai', ongoing: true },
+      { name: 'Machine Learning', ongoing: true },
+      'Object Recognition in Image and Video Data',
+    ],
+  },
+  {
+    group: de ? 'Weitere' : 'Other',
+    modules: [{ name: 'Mobile Applications', ongoing: true }, 'Quantum Computing'],
+  },
+];
+
+const BACHELOR_MODULES = (de: boolean): ModuleGroup[] => [
+  {
+    group: de ? 'Softwareentwicklung' : 'Software development',
+    modules: [
+      'Software Development 1–3',
+      'Advanced Programming in C++',
+      'Design Patterns',
+      'Algorithms and Data Structures',
+      'Software Project',
+    ],
+  },
+  {
+    group: 'Web & Mobile',
+    modules: [
+      'Web Development Frontend',
+      'Web Development Backend',
+      'Special Topics in Web Application Development',
+      'Mobile Web Applications',
+    ],
+  },
+  {
+    group: de ? 'Cloud & Infrastruktur' : 'Cloud & infrastructure',
+    modules: [
+      'Software Development for Cloud Computing',
+      'Software Defined Infrastructure',
+      'Distributed Systems',
+      'Cloud Services and Internet of Things',
+    ],
+  },
+  {
+    group: de ? 'KI & Interaktion' : 'AI & interaction',
+    modules: ['Artificial Intelligence', 'User Interface Design', 'Computer Graphics'],
+  },
+];
+
 export const routes = {
   de: {
     home: '/',
@@ -44,7 +108,7 @@ export const ui = {
     langSwitch: { label: 'English version', short: 'EN' },
     hero: {
       label: 'Werkstudent ab April 2027 · Stuttgart',
-      lead: 'Seit 2021 entwickle ich Software-Produkte – vom Nutzerproblem bis zum Rollout.',
+      lead: 'Seit 2021 entwickle ich Software-Produkte vom Nutzerproblem bis zum Rollout.',
       sub: 'Master Computer Science and Media an der HdM Stuttgart. Bei Reitbuch.com verantworte ich Technik und Produkt für über 800 Reitbetriebe, davor Praxis bei Porsche und BMW.',
       cv: 'Lebenslauf',
       contact: 'E-Mail schreiben',
@@ -91,12 +155,25 @@ export const ui = {
       ],
       eduTitle: 'Studium',
       education: [
-        { when: '2026 – vsl. 2028', org: 'HdM Stuttgart', role: 'M.Sc. Computer Science and Media', logo: LOGOS.hdm },
-        { when: '2021 – 2025', org: 'HdM Stuttgart', role: 'B.Sc. Medieninformatik, Note 1,5', logo: LOGOS.hdm },
+        {
+          when: '2026 – vsl. 2028',
+          org: 'HdM Stuttgart',
+          role: 'M.Sc. Computer Science and Media',
+          detail: 'Schwerpunkte: Machine Learning und Produktmanagement mit KI.',
+          logo: LOGOS.hdm,
+          modules: MASTER_MODULES(true),
+        },
+        {
+          when: '2021 – 2025',
+          org: 'HdM Stuttgart',
+          role: 'B.Sc. Medieninformatik, Note 1,5',
+          thesis: { label: 'Bachelorarbeit: AppDecide', project: 'appdecide' },
+          logo: LOGOS.hdm,
+          modules: BACHELOR_MODULES(true),
+        },
       ],
-      toolsTitle: 'Werkzeuge',
-      tools:
-        'TypeScript · Python · PHP · React · Next.js · Docker · Azure · AWS · Scrum · SAFe · User Stories · KPIs · Claude Code',
+      modules: 'Module ansehen',
+      ongoing: 'laufend',
       cv: 'Alle Details im Lebenslauf',
     },
     contact: {
@@ -183,17 +260,25 @@ export const ui = {
       ],
       eduTitle: 'Education',
       education: [
-        { when: '2026 – exp. 2028', org: 'HdM Stuttgart', role: 'M.Sc. Computer Science and Media', logo: LOGOS.hdm },
+        {
+          when: '2026 – exp. 2028',
+          org: 'HdM Stuttgart',
+          role: 'M.Sc. Computer Science and Media',
+          detail: 'Focus: machine learning and product management with AI.',
+          logo: LOGOS.hdm,
+          modules: MASTER_MODULES(false),
+        },
         {
           when: '2021 – 2025',
           org: 'HdM Stuttgart',
           role: 'B.Sc. Media Informatics, grade 1.5 (German scale)',
+          thesis: { label: "Bachelor's thesis: AppDecide", project: 'appdecide' },
           logo: LOGOS.hdm,
+          modules: BACHELOR_MODULES(false),
         },
       ],
-      toolsTitle: 'Tools',
-      tools:
-        'TypeScript · Python · PHP · React · Next.js · Docker · Azure · AWS · Scrum · SAFe · User stories · KPIs · Claude Code',
+      modules: 'View modules',
+      ongoing: 'ongoing',
       cv: 'Full details in my CV',
     },
     contact: {
