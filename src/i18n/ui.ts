@@ -199,6 +199,16 @@ export const ui = {
       findings: 'Ausgewählte Ergebnisse',
       readThesis: 'Arbeit lesen (PDF)',
     },
+    compare: {
+      title: 'Vorher und nachher',
+      lead: 'Dieselben Seiten in der alten und der neuen Version.',
+      before: 'Vorher',
+      after: 'Nachher',
+      phone: 'Handy',
+      hint: 'Tippen zum Wechseln',
+      enlarge: 'Vergrößern',
+      close: 'Schließen',
+    },
     notFound: {
       title: 'Seite nicht gefunden',
       text: 'Diese Seite gibt es nicht (mehr).',
@@ -308,6 +318,16 @@ export const ui = {
       method: 'Approach',
       findings: 'Selected findings',
       readThesis: 'Read the thesis (PDF, German)',
+    },
+    compare: {
+      title: 'Before and after',
+      lead: 'The same pages in the old and the new version.',
+      before: 'Before',
+      after: 'After',
+      phone: 'Phone',
+      hint: 'Tap to switch',
+      enlarge: 'Enlarge',
+      close: 'Close',
     },
     notFound: {
       title: 'Page not found',

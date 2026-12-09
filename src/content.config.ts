@@ -28,9 +28,22 @@ const projects = defineCollection({
       /** Short label for the kind of work, shown on the home page card, e.g. "Produkt + Entwicklung" */
       focus: z.string().optional(),
       /** Three-line summary at the top of the project page */
-      summary: z.object({ problem: z.string(), role: z.string(), result: z.string() }).optional(),
+      summary: z.object({ problem: z.string(), role: z.string().optional(), result: z.string() }).optional(),
       /** Screenshots with a short explanation, shown under the cover: "how it works" without clicking through */
       steps: z.array(z.object({ title: z.string(), text: z.string(), image: image(), alt: z.string() })).default([]),
+      /** Before and after: the same page in the old and the new version, on desktop and phone */
+      compare: z
+        .array(
+          z.object({
+            title: z.string(),
+            /** Small text next to the title, e.g. the old name of the page */
+            aside: z.string().optional(),
+            text: z.string(),
+            before: z.object({ desktop: image(), mobile: image() }),
+            after: z.object({ desktop: image(), mobile: image() }),
+          })
+        )
+        .default([]),
       /** A thesis or paper behind the project, shown as its own block at the end of the page */
       thesis: z
         .object({

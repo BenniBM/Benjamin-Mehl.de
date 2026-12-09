@@ -4,6 +4,7 @@ import Base from '~/layouts/Base.astro';
 import { Picture } from 'astro:assets';
 import Shot from '~/components/Shot.astro';
 import Thesis from '~/components/Thesis.astro';
+import Compare from '~/components/Compare.astro';
 import { routes, ui, type Lang } from '~/i18n/ui';
 import type { Project } from '~/lib/projects';
 import { clean } from '~/lib/todo';
@@ -144,6 +145,8 @@ const summary = data.summary
         </div>
       )
     }
+
+    {data.compare.length > 0 && <Compare items={data.compare} lang={lang} />}
 
     {
       steps.length > 0 && (

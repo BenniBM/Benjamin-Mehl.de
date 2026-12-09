@@ -1,0 +1,428 @@
+---
+// Before and after: the same page in the old and the new version.
+// Wide screens: both versions side by side (desktop shot with the phone in front), click to enlarge.
+// Narrow screens: one large view per page; tap or the switch flips between before and after in place.
+import { Picture, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { ui, type Lang } from '~/i18n/ui';
+
+type Shot = { desktop: ImageMetadata; mobile: ImageMetadata };
+interface Props {
+  items: { title: string; aside?: string; text: string; before: Shot; after: Shot }[];
+  lang: Lang;
+}
+const { items, lang } = Astro.props;
+const t = ui[lang].compare;
+const full = async (src: ImageMetadata) =>
+  (await getImage({ src, width: Math.min(2400, src.width), format: 'webp' })).src;
+const rows = await Promise.all(
+  items.map(async (it) => ({
+    ...it,
+    sides: [
+      { key: 'before', label: t.before, shot: it.before, full: await full(it.before.desktop) },
+      { key: 'after', label: t.after, shot: it.after, full: await full(it.after.desktop) },
+    ],
+  }))
+);
+const w = (img: ImageMetadata, list: number[]) => list.filter((x) => x <= img.width);
+---
+
+<section class="wrap compare" aria-labelledby="compare-title">
+  <h2 id="compare-title" class="label">{t.title}</h2>
+  <p class="lead">{t.lead}</p>
+
+  {
+    rows.map((r) => (
+      <article class="row">
+        <header>
+          <h3>{r.title}</h3>
+          {r.aside && <span class="aside">{r.aside}</span>}
+          <p>{r.text}</p>
+        </header>
+
+        {/* wide screens */}
+        <div class="cols">
+          {r.sides.map((s) => (
+            <figure class="combo">
+              <figcaption class="label">{s.label}</figcaption>
+              <button class="desk" type="button" data-full={s.full} aria-label={`${r.title}, ${s.label}: ${t.enlarge}`}>
+                <Picture
+                  src={s.shot.desktop}
+                  alt={`${r.title}, ${s.label}, Desktop`}
+                  formats={['avif', 'webp']}
+                  widths={w(s.shot.desktop, [600, 1000, 1400])}
+                  sizes="(min-width: 1180px) 460px, 40vw"
+                  loading="lazy"
+                />
+              </button>
+              <div class="phone small">
+                <Picture
+                  src={s.shot.mobile}
+                  alt={`${r.title}, ${s.label}, ${t.phone}`}
+                  formats={['avif', 'webp']}
+                  widths={w(s.shot.mobile, [240, 400])}
+                  sizes="120px"
+                  loading="lazy"
+                />
+              </div>
+            </figure>
+          ))}
+        </div>
+
+        {/* narrow screens */}
+        <div class="flip" data-side="after" data-dev="mobile">
+          <div class="controls">
+            <div class="seg" role="group" aria-label={`${r.title}: ${t.before} / ${t.after}`}>
+              <button type="button" data-set-side="before" aria-pressed="false">
+                {t.before}
+              </button>
+              <button type="button" data-set-side="after" aria-pressed="true">
+                {t.after}
+              </button>
+            </div>
+            <div class="seg" role="group" aria-label={`${t.phone} / Desktop`}>
+              <button type="button" data-set-dev="mobile" aria-pressed="true">
+                {t.phone}
+              </button>
+              <button type="button" data-set-dev="desktop" aria-pressed="false">
+                Desktop
+              </button>
+            </div>
+          </div>
+          <button class="stage" type="button" aria-label={t.hint}>
+            <span class="phone big">
+              {r.sides.map((s) => (
+                <Picture
+                  class={`img ${s.key}`}
+                  src={s.shot.mobile}
+                  alt={`${r.title}, ${s.label}, ${t.phone}`}
+                  formats={['avif', 'webp']}
+                  widths={w(s.shot.mobile, [400, 800])}
+                  sizes="280px"
+                  loading="lazy"
+                />
+              ))}
+            </span>
+            <span class="browser">
+              {r.sides.map((s) => (
+                <Picture
+                  class={`img ${s.key}`}
+                  src={s.shot.desktop}
+                  alt={`${r.title}, ${s.label}, Desktop`}
+                  formats={['avif', 'webp']}
+                  widths={w(s.shot.desktop, [800, 1400])}
+                  sizes="94vw"
+                  loading="lazy"
+                />
+              ))}
+            </span>
+            <span class="badge" aria-hidden="true">
+              <span class="b-before">{t.before}</span>
+              <span class="b-after">{t.after}</span>
+            </span>
+          </button>
+          <p class="hint">{t.hint}</p>
+        </div>
+      </article>
+    ))
+  }
+
+  <dialog class="lightbox" aria-label={t.enlarge}>
+    <form method="dialog"><button class="close" aria-label={t.close}>×</button></form>
+    <img alt="" />
+  </dialog>
+</section>
+
+<style>
+  .compare {
+    padding-top: clamp(56px, 7vw, 104px);
+  }
+  .lead {
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .row {
+    margin-top: clamp(32px, 4vw, 48px);
+    padding-top: clamp(24px, 3vw, 32px);
+    border-top: 1px solid var(--line);
+  }
+  .row header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-bottom: 20px;
+  }
+  h3 {
+    font-size: 1.375rem;
+  }
+  .aside {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .row header p {
+    flex-basis: 100%;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+
+  /* phone frame */
+  .phone {
+    position: relative;
+    display: block;
+    aspect-ratio: 390 / 844;
+    border: 4px solid #141414;
+    border-radius: 18px;
+    background: #141414;
+    overflow: hidden;
+    box-shadow: 0 16px 32px -16px rgb(0 0 0 / 0.4);
+  }
+  .phone :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 14px;
+  }
+
+  /* ---------- wide ---------- */
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(16px, 3vw, 32px);
+  }
+  .combo {
+    position: relative;
+    margin: 0;
+    padding: 40px 14% 28px 16px;
+    background: var(--plate);
+    border-radius: 16px;
+  }
+  .combo figcaption {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+  }
+  .desk {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+    cursor: zoom-in;
+    aspect-ratio: 1440 / 900;
+    transition: transform 0.3s ease;
+  }
+  .desk:hover {
+    transform: scale(1.01);
+  }
+  .desk :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .phone.small {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 22%;
+  }
+
+  /* ---------- narrow ---------- */
+  .flip {
+    display: none;
+  }
+  @media (max-width: 720px) {
+    .cols {
+      display: none;
+    }
+    .flip {
+      display: block;
+    }
+  }
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .seg {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 99px;
+    background: var(--plate);
+  }
+  .seg button {
+    font: inherit;
+    font-size: 0.8125rem;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 99px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .seg button[aria-pressed='true'] {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+  }
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    padding: 24px 16px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--plate);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .phone.big {
+    width: min(270px, 72%);
+    border-width: 6px;
+    border-radius: 30px;
+  }
+  .phone.big :global(img) {
+    border-radius: 24px;
+  }
+  .browser {
+    position: relative;
+    display: none;
+    width: 100%;
+    aspect-ratio: 1440 / 900;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .flip[data-dev='desktop'] .phone.big {
+    display: none;
+  }
+  .flip[data-dev='desktop'] .browser {
+    display: block;
+  }
+  .stage :global(.img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: opacity 0.35s ease;
+  }
+  .flip[data-side='after'] :global(.img.before),
+  .flip[data-side='before'] :global(.img.after) {
+    opacity: 0;
+  }
+  .badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: rgb(17 17 17 / 0.78);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .flip[data-side='after'] .b-before,
+  .flip[data-side='before'] .b-after {
+    display: none;
+  }
+  .hint {
+    margin-top: 8px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---------- lightbox ---------- */
+  .lightbox {
+    width: min(1400px, 96vw);
+    max-width: none;
+    max-height: 94vh;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: auto;
+  }
+  .lightbox::backdrop {
+    background: rgb(0 0 0 / 0.7);
+  }
+  .lightbox img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .close {
+    position: sticky;
+    top: 10px;
+    float: right;
+    margin: 10px 10px -46px 0;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(17 17 17 / 0.78);
+    color: #fff;
+    font-size: 1.25rem;
+    cursor: pointer;
+    z-index: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage :global(.img),
+    .desk {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.compare .flip').forEach((flip) => {
+    const press = (attr: string, value: string) =>
+      flip
+        .querySelectorAll<HTMLElement>(`[${attr}]`)
+        .forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value)));
+    const setSide = (side: string) => {
+      flip.dataset.side = side;
+      press('data-set-side', side);
+    };
+    flip
+      .querySelectorAll<HTMLElement>('[data-set-side]')
+      .forEach((b) => b.addEventListener('click', () => setSide(b.dataset.setSide!)));
+    flip.querySelectorAll<HTMLElement>('[data-set-dev]').forEach((b) =>
+      b.addEventListener('click', () => {
+        flip.dataset.dev = b.dataset.setDev;
+        press('data-set-dev', b.dataset.setDev!);
+      })
+    );
+    flip
+      .querySelector('.stage')!
+      .addEventListener('click', () => setSide(flip.dataset.side === 'after' ? 'before' : 'after'));
+  });
+
+  const box = document.querySelector<HTMLDialogElement>('.compare .lightbox');
+  if (box) {
+    const img = box.querySelector('img')!;
+    document.querySelectorAll<HTMLButtonElement>('.compare .desk').forEach((b) =>
+      b.addEventListener('click', () => {
+        img.src = b.dataset.full!;
+        img.alt = b.querySelector('img')?.alt ?? '';
+        box.showModal();
+      })
+    );
+    box.addEventListener('click', (e) => {
+      if (e.target === box) box.close();
+    });
+  }
+</script>
