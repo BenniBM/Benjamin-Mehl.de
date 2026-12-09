@@ -19,7 +19,6 @@ order: 1
 featured: true
 compare:
   - title: Startseite
-    text: 'Früher landete man direkt im Wochenplan, der Login steckte oben im Kopf. Jetzt hat der Verein eine eigene Startseite.'
     before:
       desktop: ../../../assets/projects/reitbuch/start-old-desktop.webp
       mobile: ../../../assets/projects/reitbuch/start-old-mobile.webp
@@ -27,7 +26,6 @@ compare:
       desktop: ../../../assets/projects/reitbuch/start-new-desktop.webp
       mobile: ../../../assets/projects/reitbuch/start-new-mobile.webp
   - title: Anmeldung
-    text: 'Früher stand der Login doppelt auf der Seite, oben im Kopf und im Kasten darunter. Jetzt gibt es eine eigene Seite, Anmelden und Registrieren liegen direkt nebeneinander.'
     before:
       desktop: ../../../assets/projects/reitbuch/login-old-desktop.webp
       mobile: ../../../assets/projects/reitbuch/login-old-mobile.webp
@@ -36,7 +34,6 @@ compare:
       mobile: ../../../assets/projects/reitbuch/login-new-mobile.webp
   - title: Unterricht
     aside: 'früher „Wochenplan“'
-    text: 'Aus der Wochentabelle wurde ein Kalender mit einer Liste pro Tag.'
     before:
       desktop: ../../../assets/projects/reitbuch/unterricht-old-desktop.webp
       mobile: ../../../assets/projects/reitbuch/unterricht-old-mobile.webp
@@ -45,7 +42,6 @@ compare:
       mobile: ../../../assets/projects/reitbuch/unterricht-new-mobile.webp
   - title: Kurse
     aside: 'früher „Kursangebot“'
-    text: 'Statt einer Trefferliste gibt es Karten mit Bild, Datum und freien Plätzen.'
     before:
       desktop: ../../../assets/projects/reitbuch/kurse-old-desktop.webp
       mobile: ../../../assets/projects/reitbuch/kurse-old-mobile.webp
@@ -53,7 +49,6 @@ compare:
       desktop: ../../../assets/projects/reitbuch/kurse-new-desktop.webp
       mobile: ../../../assets/projects/reitbuch/kurse-new-mobile.webp
   - title: Mein Konto
-    text: 'Ein Menü führt zu Terminen, Guthaben und Rechnungen, statt dass alles in Kästen untereinander steht.'
     before:
       desktop: ../../../assets/projects/reitbuch/konto-old-desktop.webp
       mobile: ../../../assets/projects/reitbuch/konto-old-mobile.webp
@@ -62,7 +57,6 @@ compare:
       mobile: ../../../assets/projects/reitbuch/konto-new-mobile.webp
   - title: Verwaltung
     aside: 'am Beispiel der Pferde'
-    text: 'So sehen jetzt alle Verwaltungsseiten aus. Das Menü sitzt links, der Status ist ein farbiges Label und Formulare öffnen sich erst auf Klick.'
     before:
       desktop: ../../../assets/projects/reitbuch/pferde-old-desktop.webp
       mobile: ../../../assets/projects/reitbuch/pferde-old-mobile.webp

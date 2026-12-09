@@ -30,7 +30,7 @@ const MASTER_MODULES = (de: boolean): ModuleGroup[] => [
   {
     group: de ? 'KI & Machine Learning' : 'AI & machine learning',
     modules: [
-      { name: 'AI-Driven Software Development', project: 'agile-ai', ongoing: true },
+      { name: 'AI-Driven Software Development', ongoing: true },
       { name: 'Machine Learning', ongoing: true },
       'Object Recognition in Image and Video Data',
     ],
@@ -116,10 +116,7 @@ export const ui = {
     },
     projects: {
       title: 'Projekte',
-      more: 'Weitere Projekte',
-      showAll: (n: number) => `Alle Projekte anzeigen (+${n})`,
-      showLess: 'Weniger anzeigen',
-      cta: 'Zum Projekt',
+      cta: 'Projekt ansehen',
     },
     experience: {
       title: 'Erfahrung',
@@ -201,7 +198,6 @@ export const ui = {
     },
     compare: {
       title: 'Vorher und nachher',
-      lead: 'Dieselben Seiten in der alten und der neuen Version.',
       before: 'Vorher',
       after: 'Nachher',
       phone: 'Handy',
@@ -235,9 +231,6 @@ export const ui = {
     },
     projects: {
       title: 'Projects',
-      more: 'More projects',
-      showAll: (n: number) => `Show all projects (+${n})`,
-      showLess: 'Show less',
       cta: 'View project',
     },
     experience: {
@@ -321,7 +314,6 @@ export const ui = {
     },
     compare: {
       title: 'Before and after',
-      lead: 'The same pages in the old and the new version.',
       before: 'Before',
       after: 'After',
       phone: 'Phone',

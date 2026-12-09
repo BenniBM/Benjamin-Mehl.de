@@ -38,7 +38,7 @@ const projects = defineCollection({
             title: z.string(),
             /** Small text next to the title, e.g. the old name of the page */
             aside: z.string().optional(),
-            text: z.string(),
+            text: z.string().optional(),
             before: z.object({ desktop: image(), mobile: image() }),
             after: z.object({ desktop: image(), mobile: image() }),
           })

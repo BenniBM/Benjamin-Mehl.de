@@ -17,7 +17,6 @@ const { data, lang, slug } = project;
 const r = routes[lang];
 const t = ui[lang].project;
 const other: Lang = lang === 'de' ? 'en' : 'de';
-const de = lang === 'de';
 const stack = data.stack.map(clean).filter((s): s is string => Boolean(s));
 
 const video = { src: '/projects/lumi/lumi-demo.mp4', poster: '/projects/lumi/lumi-demo-poster.jpg' };

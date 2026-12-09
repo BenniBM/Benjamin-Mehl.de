@@ -8,7 +8,7 @@ import { ui, type Lang } from '~/i18n/ui';
 
 type Shot = { desktop: ImageMetadata; mobile: ImageMetadata };
 interface Props {
-  items: { title: string; aside?: string; text: string; before: Shot; after: Shot }[];
+  items: { title: string; aside?: string; text?: string; before: Shot; after: Shot }[];
   lang: Lang;
 }
 const { items, lang } = Astro.props;
@@ -29,7 +29,6 @@ const w = (img: ImageMetadata, list: number[]) => list.filter((x) => x <= img.wi
 
 <section class="wrap compare" aria-labelledby="compare-title">
   <h2 id="compare-title" class="label">{t.title}</h2>
-  <p class="lead">{t.lead}</p>
 
   {
     rows.map((r) => (
@@ -37,7 +36,7 @@ const w = (img: ImageMetadata, list: number[]) => list.filter((x) => x <= img.wi
         <header>
           <h3>{r.title}</h3>
           {r.aside && <span class="aside">{r.aside}</span>}
-          <p>{r.text}</p>
+          {r.text && <p>{r.text}</p>}
         </header>
 
         {/* wide screens */}
@@ -136,10 +135,6 @@ const w = (img: ImageMetadata, list: number[]) => list.filter((x) => x <= img.wi
 <style>
   .compare {
     padding-top: clamp(56px, 7vw, 104px);
-  }
-  .lead {
-    color: var(--muted);
-    margin-top: 8px;
   }
   .row {
     margin-top: clamp(32px, 4vw, 48px);

@@ -1,0 +1,100 @@
+---
+// AppDecide on the home card: the result of an assessment as bars.
+// Values are the example result shown on the AppDecide project page.
+import type { Lang } from '~/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const kick = { de: 'Empfehlung', en: 'Recommendation' }[lang];
+const rows = [
+  { k: 'Web App', v: 73 },
+  { k: 'Cross-Platform', v: 54 },
+  { k: 'Native', v: 48 },
+];
+---
+
+<div class="av" aria-hidden="true">
+  <div class="sheet">
+    <p class="kick">{kick}</p>
+    <p class="win">Web App</p>
+    <ul role="list">
+      {
+        rows.map((r, i) => (
+          <li style={`--v:${r.v}%`}>
+            <span class="k">{r.k}</span>
+            <span class="track">
+              <span class:list={['fill', i === 0 && 'top']} />
+            </span>
+            <span class="n">{r.v} %</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .av {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 8%;
+    overflow: hidden;
+    color: #1b2a4a;
+  }
+  .sheet {
+    width: min(100%, 420px);
+    padding: clamp(18px, 6%, 32px);
+    border-radius: 14px;
+    background: #fbfaf6;
+    box-shadow:
+      0 1px 2px rgb(27 42 74 / 0.08),
+      0 24px 50px -24px rgb(27 42 74 / 0.35);
+  }
+  .kick {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7b7f8c;
+  }
+  .win {
+    font-size: clamp(1.5rem, 1rem + 1.6vw, 2.125rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin: 2px 0 16px;
+  }
+  ul {
+    display: grid;
+    gap: 10px;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 7.5em 1fr 3em;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8125rem;
+  }
+  .track {
+    height: 8px;
+    border-radius: 0 4px 4px 0;
+    background: #e8e4da;
+  }
+  .fill {
+    display: block;
+    height: 100%;
+    width: var(--v);
+    border-radius: 0 4px 4px 0;
+    background: #9aa3b8;
+  }
+  .fill.top {
+    background: #1b2a4a;
+  }
+  .n {
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
