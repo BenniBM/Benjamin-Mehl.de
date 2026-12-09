@@ -21,7 +21,7 @@ featured: true
 focus: Product + engineering
 summary:
   problem: '[TODO: why the rebuild was necessary, in 2–3 sentences]'
-  role: 'Since 2023 responsible for development and product, in a team of two with my manager: from concept and prioritisation through to implementation.'
+  role: 'Since 2023 I own development and product, together with my manager. From the idea to the release.'
   result: 'Gradual rollout to the first stables from early 2027. [TODO: further results once available]'
 ---
 
@@ -29,4 +29,4 @@ summary:
 
 - **From plain PHP to CodeIgniter** with a clear MVC architecture.
 - **Progressive web app instead of a native app.** [TODO: confirm reasoning; only mention the Bachelor's thesis if it actually influenced the decision]
-- **AI-assisted development and new user flows** for a better user experience. [TODO: concrete example]
+- **New flows built with AI** to make the platform easier to use. [TODO: concrete example]

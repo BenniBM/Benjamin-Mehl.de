@@ -98,7 +98,7 @@ export const routes = {
 export const ui = {
   de: {
     meta: {
-      title: 'Benjamin Mehl – Software-Produkte, Produktverantwortung und KI',
+      title: 'Benjamin Mehl · Software-Produkte, Produktverantwortung und KI',
       description:
         'Benjamin Mehl, Master Computer Science and Media (HdM Stuttgart). Entwickler mit Produktverantwortung bei Reitbuch.com, Praxis bei Porsche und BMW. Werkstudent ab April 2027 in Stuttgart.',
     },
@@ -193,6 +193,11 @@ export const ui = {
       links: 'Links',
       next: 'Nächstes Projekt',
       back: 'Alle Projekte',
+      steps: 'So funktioniert es',
+      question: 'Forschungsfrage',
+      method: 'Vorgehen',
+      findings: 'Ausgewählte Ergebnisse',
+      readThesis: 'Arbeit lesen (PDF)',
     },
     notFound: {
       title: 'Seite nicht gefunden',
@@ -202,7 +207,7 @@ export const ui = {
   },
   en: {
     meta: {
-      title: 'Benjamin Mehl – Software products, product ownership and AI',
+      title: 'Benjamin Mehl · Software products, product ownership and AI',
       description:
         "Benjamin Mehl, Master's student in Computer Science and Media (HdM Stuttgart). Developer with product ownership at Reitbuch.com, experience at Porsche and BMW. Working student from April 2027 in Stuttgart.",
     },
@@ -212,7 +217,7 @@ export const ui = {
     langSwitch: { label: 'Deutsche Version', short: 'DE' },
     hero: {
       label: 'Working student from April 2027 · Stuttgart',
-      lead: "I've been building software products since 2021 – from the user's problem to the rollout.",
+      lead: "I've been building software products since 2021, from the user's problem to the rollout.",
       sub: "Master's student in Computer Science and Media at HdM Stuttgart. At Reitbuch.com I'm responsible for technology and product for 800+ riding stables; before that, Porsche and BMW.",
       cv: 'CV',
       contact: 'Email me',
@@ -298,6 +303,11 @@ export const ui = {
       links: 'Links',
       next: 'Next project',
       back: 'All projects',
+      steps: 'How it works',
+      question: 'Research question',
+      method: 'Approach',
+      findings: 'Selected findings',
+      readThesis: 'Read the thesis (PDF, German)',
     },
     notFound: {
       title: 'Page not found',

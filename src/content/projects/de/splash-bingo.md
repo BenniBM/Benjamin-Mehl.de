@@ -15,4 +15,4 @@ order: 12
 
 ## Worum geht es?
 
-Splash Bingo ist ein Spiel, bei dem Springer gegeneinander antreten: Wer schafft die meisten vorgegebenen Sprünge? Jeder Sprung wird durch vier Parameter festgelegt: Höhe, Schrauben, Salti und eine Spezial-Vorgabe. Mit jedem aufgedeckten Feld wird ein Parameter bestimmt. Wer mehr Felder aufdeckt, bekommt mehr Punkte, aber der Sprung wird schwieriger. Punkte gibt es nur, wenn der Sprung gelingt.
+Ein Spiel für Springer: Wer schafft die meisten vorgegebenen Sprünge? Jeder Sprung hat vier Vorgaben: Höhe, Schrauben, Salti und eine Spezialregel. Wer mehr Felder aufdeckt, bekommt mehr Punkte, aber der Sprung wird schwerer. Punkte gibt es nur, wenn er klappt.

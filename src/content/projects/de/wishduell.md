@@ -17,15 +17,15 @@ order: 10
 
 ## Ziel
 
-Erfahrung in einem großen Team (6 Personen) sammeln: komplexere Git-Workflows anwenden und ein Projekt von Grund auf strukturieren. Dabei sollte eine echte Anwendung entstehen, die andere nutzen können.
+Ein Projekt im 6er-Team von Grund auf aufsetzen, mit sauberem Git-Workflow. Am Ende sollte eine App stehen, die andere wirklich nutzen.
 
 ## Meine Aufgaben
 
 - REST-Backend mit Spring Boot
-- Socket-Events mit Socket.io erstellen und verarbeiten
-- Docker Compose für die Containerisierung
-- CI/CD-Pipelines mit GitLab Runnern
+- Echtzeit-Events mit Socket.io
+- Docker Compose für alle Container
+- CI/CD mit GitLab Runnern
 
 ## Was ich gelernt habe
 
-Im relativ großen Team habe ich gelernt, wie wichtig ein strukturierter Ablauf ist, etwa über Issues. Docker und Docker Compose haben die Einrichtung der Entwicklungsumgebung für alle im Team einfach gemacht. Dazu kamen neue Technologien wie Websockets und Reverse Proxies.
+Ein großes Team braucht klare Abläufe, bei uns über Issues. Mit Docker Compose lief die Umgebung bei allen gleich. Neu waren für mich Websockets und Reverse Proxies.

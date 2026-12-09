@@ -29,6 +29,32 @@ const projects = defineCollection({
       focus: z.string().optional(),
       /** Three-line summary at the top of the project page */
       summary: z.object({ problem: z.string(), role: z.string(), result: z.string() }).optional(),
+      /** Screenshots with a short explanation, shown under the cover: "how it works" without clicking through */
+      steps: z.array(z.object({ title: z.string(), text: z.string(), image: image(), alt: z.string() })).default([]),
+      /** A thesis or paper behind the project, shown as its own block at the end of the page */
+      thesis: z
+        .object({
+          kind: z.string(),
+          title: z.string(),
+          meta: z.string(),
+          question: z.string(),
+          method: z.array(z.string()).default([]),
+          /** Findings, each with either a dot grid (one dot per participant) or a few bars (values in percent) */
+          findings: z
+            .array(
+              z.object({
+                title: z.string(),
+                text: z.string(),
+                dots: z.object({ total: z.number().int(), value: z.number().int(), caption: z.string() }).optional(),
+                bars: z.array(z.object({ label: z.string(), value: z.number(), display: z.string() })).optional(),
+              })
+            )
+            .default([]),
+          /** One line shown next to the findings heading, e.g. the source */
+          findingsNote: z.string().optional(),
+          href: z.string().url().optional(),
+        })
+        .optional(),
       order: z.number(),
       featured: z.boolean().default(false),
     }),

@@ -23,16 +23,16 @@ order: 2
 featured: true
 focus: AI + engineering
 summary:
-  problem: 'Quickly built throwaway prototypes need requirements gathered from users – the agent runs that interview by voice. [TODO: sharpen the problem in your own words]'
+  problem: 'Quick prototypes need requirements from real users. The agent runs that interview by voice. [TODO: sharpen the problem in your own words]'
   role: '[TODO: own role, team size]'
   result: '[TODO: status/outcome after the end of the semester]'
 ---
 
 ## Key decisions
 
-- **Real-time voice over WebRTC instead of a text chat.** Speech recognition, the LLM (GPT-4.1) and a German neural voice run through Azure AI Voice Live in a single real-time connection.
-- **Semantic turn detection.** The agent uses multilingual semantic VAD to recognise when the person has finished speaking, rather than just waiting for silence.
-- **Timing in code, not in the model.** The LLM has no clock. So the code keeps time and changes the model's instructions during the conversation (wrap-up phase, time up).
-- **Automatic analysis.** After the interview, an agent turns the transcript into a structured problem report with quotes – using the same Voice Live resource in text mode.
-- **Privacy and operations.** Processing in the EU (Sweden Central), a self-hosted LiveKit server, started with a single `docker compose up`, HTTPS via Caddy with Let's Encrypt (needed because browsers only allow microphone access over HTTPS), deployed on an Azure VM.
-- **Voice call instead of an avatar.** Originally planned as an avatar, now deliberately a plain voice call. [TODO: reason]
+- **Talking instead of typing.** Speech recognition, GPT-4.1 and the voice run over one real-time connection (Azure AI Voice Live).
+- **Knows when someone is done.** The agent listens to what is said, not just for pauses.
+- **The clock runs in code.** The model has no sense of time, so the code changes its instructions during the call, for example near the end.
+- **A report without extra work.** After the call, an agent turns the transcript into a problem report with quotes.
+- **Privacy and operations.** Data stays in the EU, we run our own LiveKit server, and everything starts with one `docker compose up`.
+- **Voice call instead of an avatar.** [TODO: reason]

@@ -13,7 +13,7 @@ interface Props {
 const { lang, title, description, path, altPath, note } = Astro.props;
 ---
 
-<Base lang={lang} title={`${title} – Benjamin Mehl`} description={description} path={path} altPath={altPath}>
+<Base lang={lang} title={`${title} · Benjamin Mehl`} description={description} path={path} altPath={altPath}>
   <div class="wrap legal">
     <h1>{title}</h1>
     {note && <p class="label note">{note}</p>}

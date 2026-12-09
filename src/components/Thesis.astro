@@ -1,0 +1,344 @@
+---
+// The thesis behind a project: a document card, the research question, the approach
+// and a few findings, each with a small visualization. Data comes from the project's frontmatter.
+import { ui, type Lang } from '~/i18n/ui';
+import type { CollectionEntry } from 'astro:content';
+
+type ThesisData = NonNullable<CollectionEntry<'projects'>['data']['thesis']>;
+interface Props {
+  thesis: ThesisData;
+  lang: Lang;
+}
+const { thesis, lang } = Astro.props;
+const t = ui[lang].project;
+const Card = thesis.href ? 'a' : 'div';
+---
+
+<section class="band" aria-labelledby="thesis-title">
+  <div class="wrap">
+    <p class="label eyebrow">{thesis.kind} · {thesis.meta}</p>
+
+    <div class="intro">
+      <Card class="paper" href={thesis.href} rel={thesis.href ? 'noopener' : undefined}>
+        <span class="sheet back2" aria-hidden="true"></span>
+        <span class="sheet back1" aria-hidden="true"></span>
+        <span class="sheet front">
+          <span class="kind">{thesis.kind}</span>
+          <span class="title">{thesis.title}</span>
+          <span class="by">Benjamin Mehl<br />{thesis.meta}</span>
+        </span>
+        {thesis.href && <span class="sr-only">{t.readThesis}</span>}
+      </Card>
+
+      <div class="copy">
+        <h2 id="thesis-title" class="label">{t.question}</h2>
+        <p class="question">{thesis.question}</p>
+
+        {
+          thesis.method.length > 0 && (
+            <>
+              <h3 class="label">{t.method}</h3>
+              <ol class="method" role="list">
+                {thesis.method.map((m, i) => (
+                  <li>
+                    <span class="n" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    {m}
+                  </li>
+                ))}
+              </ol>
+            </>
+          )
+        }
+
+        {
+          thesis.href && (
+            <a class="cta" href={thesis.href} rel="noopener">
+              {t.readThesis} <span aria-hidden="true">↗</span>
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      thesis.findings.length > 0 && (
+        <div class="findings">
+          <div class="fhead">
+            <h3 class="label">{t.findings}</h3>
+            {thesis.findingsNote && <p class="label fnote">{thesis.findingsNote}</p>}
+          </div>
+          <ul class="cards" role="list">
+            {thesis.findings.map((f) => (
+              <li class="card">
+                {f.dots && (
+                  <figure class="viz">
+                    <div class="dots" role="img" aria-label={f.dots.caption}>
+                      {Array.from({ length: f.dots.total }, (_, i) => (
+                        <span class:list={['dot', i < f.dots!.value && 'on']} />
+                      ))}
+                    </div>
+                  </figure>
+                )}
+                {f.bars && (
+                  <figure class="viz">
+                    <ul class="bars" role="list">
+                      {f.bars.map((b, i) => (
+                        <li title={`${b.label}: ${b.display}`}>
+                          <span class="bhead">
+                            <span class="blabel">{b.label}</span>
+                            <span class="bval">{b.display}</span>
+                          </span>
+                          <span class="track" aria-hidden="true">
+                            <span class:list={['fill', i > 0 && 'quiet']} style={`--v: ${b.value}%`} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </figure>
+                )}
+                <h4>{f.title}</h4>
+                <p>{f.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .band {
+    background: var(--plate);
+    padding-block: clamp(56px, 7vw, 112px);
+    margin-top: clamp(56px, 7vw, 104px);
+  }
+  .eyebrow {
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 88px);
+    align-items: start;
+  }
+
+  /* Document card: three stacked sheets, always white paper (also in dark mode) */
+  .paper {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1.414;
+    text-decoration: none;
+    color: #111111;
+  }
+  .paper:hover {
+    color: #111111;
+  }
+  .sheet {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #e6e4df;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .back2 {
+    transform: rotate(-5deg) translate(-10px, 6px);
+    background: #f4f3ef;
+  }
+  .back1 {
+    transform: rotate(-2.5deg) translate(-4px, 3px);
+    background: #fafaf8;
+  }
+  .front {
+    display: flex;
+    flex-direction: column;
+    padding: 12% 11%;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.05),
+      0 18px 40px -18px rgb(0 0 0 / 0.3);
+  }
+  a.paper:hover .front {
+    transform: translateY(-6px);
+  }
+  a.paper:hover .back2 {
+    transform: rotate(-7deg) translate(-16px, 8px);
+  }
+  a.paper:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 8px;
+    border-radius: 6px;
+  }
+  .kind {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0b3d6e;
+    font-weight: 600;
+  }
+  .title {
+    margin-top: 14%;
+    font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .by {
+    margin-top: auto;
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    color: #5c5c5c;
+  }
+
+  .copy h2,
+  .copy h3 {
+    margin-bottom: 12px;
+  }
+  .question {
+    font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    max-width: 34ch;
+    margin-bottom: clamp(32px, 4vw, 48px);
+  }
+  .method {
+    display: grid;
+    gap: 12px;
+    margin-bottom: clamp(28px, 4vw, 40px);
+  }
+  .method li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: baseline;
+    max-width: 60ch;
+  }
+  .method .n {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .cta {
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .cta:hover {
+    text-decoration: underline;
+  }
+
+  /* Findings: one card per insight, each with its own small visualization */
+  .findings {
+    margin-top: clamp(56px, 7vw, 96px);
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .fhead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-bottom: clamp(32px, 4vw, 48px);
+  }
+  .fnote {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  /* Three quiet columns: graphic, one-line title, one short sentence */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 48px clamp(32px, 5vw, 72px);
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+  }
+  .viz {
+    margin: 0 0 24px;
+    min-height: 104px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .card h4 {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .card p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    max-width: 34ch;
+  }
+
+  /* Unit chart: one dot per participant */
+  .dots {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+    max-width: 200px;
+  }
+  .dot {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .dot.on {
+    background: var(--accent);
+  }
+
+  /* Two-bar comparison; the first bar is the point, the second the reference */
+  .bars {
+    display: grid;
+    gap: 16px;
+  }
+  .bhead {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .blabel {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .bval {
+    white-space: nowrap;
+    font-size: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .track {
+    display: block;
+    height: 8px;
+    border-radius: 0 4px 4px 0;
+    background: color-mix(in srgb, var(--line) 60%, transparent);
+  }
+  .fill {
+    display: block;
+    height: 100%;
+    width: var(--v);
+    background: var(--accent);
+    border-radius: 0 4px 4px 0;
+  }
+  .fill.quiet {
+    background: var(--muted);
+    opacity: 0.55;
+  }
+
+  @media (max-width: 720px) {
+    .intro {
+      grid-template-columns: 1fr;
+    }
+    .paper {
+      width: min(240px, 70%);
+    }
+  }
+</style>

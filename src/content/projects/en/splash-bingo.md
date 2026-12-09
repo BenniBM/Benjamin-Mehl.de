@@ -15,4 +15,4 @@ order: 12
 
 ## What is it?
 
-Splash Bingo is a game in which divers compete to see who can perform the most predetermined dives. Each dive is defined by four parameters: height, twists, somersaults and a special. Revealing a field fixes one parameter. Revealing more fields earns more points but makes the dive harder. Points only count if the dive succeeds.
+A game for divers: who can land the most set dives? Each dive has four rules: height, twists, flips and a special. Reveal more fields and you get more points, but the dive gets harder. Points only count if you land it.

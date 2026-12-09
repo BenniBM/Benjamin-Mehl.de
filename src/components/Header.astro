@@ -39,7 +39,7 @@ const links = [
         <span class="current" aria-hidden="true">{lang.toUpperCase()}</span>
         <span aria-hidden="true" class="sep">/</span>
         <a href={altHref} hreflang={other} lang={other}
-          >{t.langSwitch.short}<span class="sr-only"> – {t.langSwitch.label}</span></a
+          >{t.langSwitch.short}<span class="sr-only">, {t.langSwitch.label}</span></a
         >
       </p>
       <button class="icon-btn theme-toggle" type="button" aria-label={t.theme} data-theme-toggle>

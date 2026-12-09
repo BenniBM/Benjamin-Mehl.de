@@ -78,7 +78,8 @@ a {
 a:hover {
   color: var(--accent);
 }
-ul[role='list'] {
+ul[role='list'],
+ol[role='list'] {
   list-style: none;
   padding: 0;
 }

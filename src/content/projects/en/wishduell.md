@@ -17,15 +17,15 @@ order: 10
 
 ## Goal
 
-Gain experience in a large team (six people): applying more complex Git workflows and structuring a project from the ground up. The result was meant to be a real application that other people could use.
+Set up a project from scratch in a team of six, with a clean Git workflow. In the end there should be an app other people actually use.
 
-## My responsibilities
+## My part
 
 - REST backend with Spring Boot
-- Creating and handling socket events with Socket.io
-- Docker Compose for containerisation
-- CI/CD pipelines with GitLab runners
+- Real-time events with Socket.io
+- Docker Compose for all containers
+- CI/CD with GitLab runners
 
 ## What I learned
 
-Working in a relatively large team taught me the value of a structured workflow, such as working with issues. Docker and Docker Compose made setting up the development environment easy for everyone. I also learned new technologies such as websockets and reverse proxies.
+A big team needs clear processes, for us that meant issues. With Docker Compose the setup worked the same for everyone. Websockets and reverse proxies were new to me.
