@@ -1,5 +1,6 @@
 ---
 import ProjectPage from '~/components/ProjectPage.astro';
+import LumiPage from '~/components/lumi/LumiPage.astro';
 import { getProjects } from '~/lib/projects';
 
 export async function getStaticPaths() {
@@ -10,6 +11,7 @@ export async function getStaticPaths() {
   }));
 }
 const { project, next } = Astro.props;
+// Lumi tells its story with its own layout, all other projects use the shared one.
 ---
 
-<ProjectPage project={project} next={next} />
+{project.slug === 'lumi' ? <LumiPage project={project} next={next} /> : <ProjectPage project={project} next={next} />}

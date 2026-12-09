@@ -37,7 +37,7 @@ const MASTER_MODULES = (de: boolean): ModuleGroup[] => [
   },
   {
     group: de ? 'Weitere' : 'Other',
-    modules: [{ name: 'Mobile Applications', ongoing: true }, 'Quantum Computing'],
+    modules: [{ name: 'Mobile Applications', project: 'lumi', ongoing: true }, 'Quantum Computing'],
   },
 ];
 
