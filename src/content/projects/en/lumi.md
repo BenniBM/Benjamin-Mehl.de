@@ -19,7 +19,8 @@ stack:
   - Caddy
   - Azure
 links:
-  - label: '[TODO: repo is on the HdM GitLab, probably not public. Link only if reachable]'
+  - label: GitHub
+    href: https://github.com/BenniBM/lumi
 visual: voice
 order: 2
 featured: true
