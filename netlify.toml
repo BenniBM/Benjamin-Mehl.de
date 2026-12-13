@@ -1,6 +1,7 @@
 [build]
   publish = "dist"
   command = "npm run build"
+  environment = { NODE_VERSION = "22" }
 [build.processing.html]
   pretty_urls = false
 [[headers]]
